@@ -1,7 +1,11 @@
 # Galaxy API Documentation
 
 
-go
+
+## 
 ```javascript
-{ "some": "json" }
+{ "command": "component","component_msgs":{
+"cmd": "json_command",
+"name": self.name,
+"payload":{}}}
 ```
