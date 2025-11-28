@@ -124,6 +124,8 @@ Here **_type_** specifies if the message is for a component or other not. The co
 * get_boot_configuration
 * store_boot_configuration
 * reboot_system
+* list_streams
+* list_sockets
 
 
 ### List all components
