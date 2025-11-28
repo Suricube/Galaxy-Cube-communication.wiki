@@ -19,7 +19,7 @@ Messages sent to the Galaxy controller must adhere to the following general JSON
   "payload": {}
 }
 ```
-Here **_type_** specifies if the message is for a component or other not. The component to receive the message is specified by **name**. Only the payload it forwarded to the specified component. Components are free to implement there own payload structure, however, the following general structure is recommended: 
+Here **_type_** specifies for what layer the message is intended. The following values are supported: **component**, **boot**, **resources**, and **streams**. The component to receive the message is specified by **name**. Only the payload it forwarded to the specified component. Components are free to implement there own payload structure, however, the following general structure is recommended: 
 
 ```yaml
 {
