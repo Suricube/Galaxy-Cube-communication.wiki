@@ -9,13 +9,7 @@ Messages sent to the Galaxy controller must adhere to the following general JSON
   "type": "json_command",
   "name": "component_name",
   "timestamp": "time string",
-  "payload": {
-    "cmd":"component_command",
-    "msg_id": "unique id",
-    "properties":{},
-    "reply_req": {},
-    "meta": {}
-  }
+  "payload": {}
 }
 ```
 Here **_type_** specifies if the message is for a component or other not. The component to receive the message is specified by **name**. Only the payload it forwarded to the specified component. Components are free to implement there own payload structure, however, the following general structure is recommended: 
