@@ -34,19 +34,18 @@ Here **_type_** specifies if the message is for a component or other not. The co
 ## Starting and managing a new component
 
 ### handling components
-* launch component
-* close component
-* status component
-* list active components
+* launch_component
+* close_component
+* status_component
 
 ### boot configuration
-* boot configuration
-* store wasm component
-* store boot configuration
-* get boot configuration
-* reboot system
+* get_boot_configuration
+* store_component
+* store_boot_configuration
+* reboot_system
+* list_all_stored_components
+* list_active_components
 
-## 
 
 ### List all components
 ```yaml
