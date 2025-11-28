@@ -90,25 +90,34 @@ Here **_type_** specifies if the message is for a component or other not. The co
     {
       "name": "SAG_0",
       "module": "analog_section",
-      "version": "0.0.1"
+      "version": "0.0.1",
+      "config": {},
+      "dependencies": {}
     },
     {
       "name": "SAG_1",
       "module": "analog_section",
-      "version": "0.0.1"
+      "version": "0.0.1",
+      "config": {},
+      "dependencies": {}
     },
     {
       "name": "SDG_0",
       "module": "digital_section",
-      "version": "0.0.1"
+      "version": "0.0.1",
+      "config": {},
+      "dependencies": {}
     },
     {
       "name": "GPIO",
       "module": "gpio_section",
-      "version": "0.0.1"
+      "version": "0.0.1",
+      "config": {},
+      "dependencies": {}
     }
   ]
-}```
+}
+```
 
 ## Starting and managing a new component
 
