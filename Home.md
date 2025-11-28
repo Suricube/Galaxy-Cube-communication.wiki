@@ -116,14 +116,14 @@ Here **_type_** specifies if the message is for a component or other not. The co
 * launch_component
 * close_component
 * status_component
+* store_component
+* list_all_stored_components
+* list_active_components
 
 ### boot configuration
 * get_boot_configuration
-* store_component
 * store_boot_configuration
 * reboot_system
-* list_all_stored_components
-* list_active_components
 
 
 ### List all components
