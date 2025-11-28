@@ -71,6 +71,10 @@ Here **_type_** specifies if the message is for a component or other not. The co
       "properties": {}
     }
   ],
+  "fpga": {
+    "bit_file": "section",
+    "properties": {}
+  },
   "components": "filename",
   "boot_props": {}
 }
