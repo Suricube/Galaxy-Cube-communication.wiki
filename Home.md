@@ -58,6 +58,7 @@ Here **_type_** specifies if the message is for a component or other not. The co
       "properties": {
         "port": 1883,
         "ip": "192.168.1.1",
+        "topic": "embedded",
         "subscriptions": [
           "ui"
         ]
