@@ -31,6 +31,52 @@ Here **_type_** specifies if the message is for a component or other not. The co
 }
 ```
 
+## Boot configuration file
+
+```yaml
+{
+  "version": "0.0.1",
+  "comm_sockets": [
+    {
+      "name": "http server",
+      "type": "http",
+      "properties": {
+        "port": 8080,
+        "route": "/index.thml"
+      }
+    },
+    {
+      "name": "galaxy ws commands",
+      "type": "ws",
+      "properties": {
+        "port": 8081
+      }
+    },
+    {
+      "name": "galaxy mqtt commands",
+      "type": "mqtt",
+      "properties": {
+        "port": 1883,
+        "ip": "192.168.1.1",
+        "subscriptions": [
+          "ui"
+        ]
+      }
+    }
+  ],
+  "streams": [
+    {
+      "name": "analog",
+      "type": "ws",
+      "properties": {}
+    }
+  ],
+  "components": "filename",
+  "boot_props": {}
+}
+```
+
+
 ## Starting and managing a new component
 
 ### handling components
