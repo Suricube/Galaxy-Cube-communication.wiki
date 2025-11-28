@@ -75,7 +75,36 @@ Here **_type_** specifies if the message is for a component or other not. The co
   "boot_props": {}
 }
 ```
+### Boot components configuration file
 
+```yaml
+{
+  "version": "0.0.1",
+  "name": "digital and analog section generator",
+  "description": "generation output signals from sections",
+  "components": [
+    {
+      "name": "SAG_0",
+      "module": "analog_section",
+      "version": "0.0.1"
+    },
+    {
+      "name": "SAG_1",
+      "module": "analog_section",
+      "version": "0.0.1"
+    },
+    {
+      "name": "SDG_0",
+      "module": "digital_section",
+      "version": "0.0.1"
+    },
+    {
+      "name": "GPIO",
+      "module": "gpio_section",
+      "version": "0.0.1"
+    }
+  ]
+}```
 
 ## Starting and managing a new component
 
