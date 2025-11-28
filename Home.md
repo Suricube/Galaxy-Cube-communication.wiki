@@ -2,6 +2,19 @@
 
 ## Overview
 
+```yaml
+{
+  "type": "json_command",
+  "name": "component_name",
+  "timestamp": "time string",
+  "payload": {
+    "msg_id": "unique id",
+    "reply_req": {},
+    "meta": {}
+  }
+}
+```
+
 
 ## Starting and managing a new component
 
@@ -13,13 +26,7 @@ The Galaxy control system can integrate several components:
 * Components can exchange messages and data
 
 ## 
-```yaml
-{
-    "cmd": "json_command",
-    "name": "ASG0",
-    "payload": {}
-}
-```
+
 ### List all components
 ```yaml
 {
