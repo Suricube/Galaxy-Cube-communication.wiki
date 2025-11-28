@@ -1,5 +1,12 @@
 # Galaxy API Documentation
 
+The Galaxy control system can integrate several components:
+
+* Components are independent units fullfilling certain tasks
+* Components can be launched
+* Components can react to messages
+* Components can exchange messages and data
+
 ## Overview
 
 Messages sent to the Galaxy controller must adhere to the following general JSON structure:
@@ -26,12 +33,18 @@ Here **_type_** specifies if the message is for a component or other not. The co
 
 ## Starting and managing a new component
 
-The Galaxy control system can integrate several components:
+### handling components
+* launch component
+* close component
+* status component
+* list active components
 
-* Components are independent units fullfilling certain tasks
-* Components can be launched
-* Components can react to messages
-* Components can exchange messages and data
+### boot configuration
+* boot configuration
+* store wasm component
+* store boot configuration
+* get boot configuration
+* reboot system
 
 ## 
 
