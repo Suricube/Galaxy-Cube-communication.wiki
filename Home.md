@@ -121,7 +121,7 @@ Here the **properties** field will depend and the specific **cmd**. A unique mes
 }
 ```
 
-## Starting and managing a new component
+## Managing components
 
 Starting, handling message exchanges and stopping components is performed by the **manager** actor. Messages need to comply to the following general structure:
 ```yaml
@@ -144,15 +144,38 @@ Messages that do not comply with the above structure will result in not change t
 
 * launch_component
 
+The galaxy conroller implements a generic plugin structure for components and they can be instantiated dynamically. A list of active components can be retrieved by the following JSON:
 ```yaml
 {
-  "cmd": "json_command",
-  "name": "comp_manager",
+  "cmd": "manager",
+  "name": "",
   "payload": {
-    "cmd": "list"
+    "cmd": "listactivecomponents"
   }
 }
 ```
+The system will reply with
+```yaml
+{
+  "cmd": "manager",
+  "name": "",
+  "payload": {
+    "cmd": "listactivecomponents",
+    "properties": {
+      "components": [
+        {
+          "name": "unique identifier of component",
+          "type": "unique class name",
+          "status": "idle/running/stopped"
+        }
+      ]
+    }
+  }
+}
+```
+Here **name** is a unique identifies of the component (used to forward messages to the components, see below) and the specific type of the component is specified by the "type" tag. Multiple components of the same type can be active as long their name identifiers are unique. Components can exists in multiple states: idle,running, or stopped. In the idle and stopped case, the component will not process any messages. The running state indicates that the component is ready to process messages. Advancing components between the states is performed by the manager sub-sytem.
+
+
 
 * close_component
 * status_component
