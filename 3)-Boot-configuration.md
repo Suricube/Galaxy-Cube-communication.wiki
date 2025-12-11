@@ -1,3 +1,10 @@
+### boot configuration
+* get_boot_configuration
+* store_boot_configuration
+* reboot_system
+* list_streams
+* list_sockets
+
 ## Boot configuration file
 
 ```yaml
