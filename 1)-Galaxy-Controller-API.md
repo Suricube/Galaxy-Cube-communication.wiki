@@ -6,7 +6,7 @@ The Galaxy control system can integrate several components:
 * Components can react to messages
 * Components can exchange messages and data
 
-## Overview
+## General communication interface
 
 Messages sent to the Galaxy controller must adhere to the following general JSON structure:
 
