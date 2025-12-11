@@ -87,3 +87,23 @@ Reply
 }
 ```
 
+### List all components
+
+### Launch new component
+```yaml
+{
+  "cmd": "json_command",
+  "name": "comp_manager",
+  "payload": {
+    "cmd": "new",
+    "properties": {
+      "type": "wasm/rust",
+      "path": "dddd",
+      "name": "component name",
+      "class": "unique class identifier",
+      "wasm_string": "base64"
+    }
+  }
+}
+```
+
