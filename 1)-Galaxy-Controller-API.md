@@ -33,14 +33,6 @@ Here the **properties** field will depend and the specific **cmd**. A unique mes
 
 
 
-### boot configuration
-* get_boot_configuration
-* store_boot_configuration
-* reboot_system
-* list_streams
-* list_sockets
-
-
 ### List all components
 
 ### Launch new component
