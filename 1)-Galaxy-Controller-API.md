@@ -1,3 +1,4 @@
+The Galaxy Cube is a high performance instrumentation control system integrating state-of-the-art FPGA together with performant ARM CPUs and high precision analog, digital input/ouputs allowing communincation with a diverse set of external periphery and hardware.
 
 The Galaxy control system can integrate several components:
 
