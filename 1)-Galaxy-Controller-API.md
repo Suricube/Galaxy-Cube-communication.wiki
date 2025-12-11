@@ -32,5 +32,10 @@ Here **_type_** specifies for what sub-system the message is intended. The follo
 Here the **properties** field will depend and the specific **cmd**. A unique message identifier can be added to the payload for the API to assign reply messages to API calls. This can be used to implement async programming patterns. **meta** and **reply_req** are optional fields. Any description and additional information that will not affect the system can be stored in **meta**, which will not be processed. How the system replies to the message can be specified by the **reply_req** field.    
 
 
+## Calling Galaxy from Python
+
+## Calling Galaxy from Rust
+
+
 
 
