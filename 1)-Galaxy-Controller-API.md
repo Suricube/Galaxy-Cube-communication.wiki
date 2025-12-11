@@ -1,4 +1,3 @@
-# Galaxy API Documentation
 
 The Galaxy control system can integrate several components:
 
