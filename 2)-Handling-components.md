@@ -1,5 +1,3 @@
-## Managing components
-
 Starting, handling message exchanges and stopping components is performed by the **manager** actor. Messages need to comply to the following general structure:
 ```yaml
 {
