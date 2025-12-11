@@ -111,7 +111,7 @@ Here **_type_** specifies for what layer the message is intended. The following 
     },
     {
       "name": "GPIO",
-      "module": "gpio_section",
+****      "module": "gpio_section",
       "version": "0.0.1",
       "config": {},
       "dependencies": {}
@@ -122,23 +122,43 @@ Here **_type_** specifies for what layer the message is intended. The following 
 
 ## Starting and managing a new component
 
-### handling components
+Starting, handling message exchanges and stopping components is performed by the **manager** actor. Messages need to comply to the following general structure:
+```yaml
+{
+  "type": "manager",
+  "name": "_ignored_",
+  "payload": {
+    "cmd": "_command_",
+    "properties":{_command specific JSON data_},
+    "msg_id":" _unique string to identify the message, can be empty string_",
+    "replyreq":{_JSON structure specifying the requested reply data_}
+  }
+}
+```
+While the **cmd** field is strictly needed, the **properties** structure will depend on the specific command. If specified, the **msg_id** string is added to the reply message of the system and can be used the the API to implement async programming patterns.
+
+Messages that do not comply with the above structure will result in not change the state of the system and the reply message indicates the error. If a **msg_id** is present in the message at the proper position and can be extracted from the JSON, the identifier will be added to the error message.
+
+### handling and maintaining components
+
 * launch_component
+
+```yaml
+{
+  "cmd": "json_command",
+  "name": "comp_manager",
+  "payload": {
+    "cmd": "list"
+  }
+}
+```
+
 * close_component
 * status_component
 * store_component
 * list_all_stored_components
 * list_active_components
 
-### boot configuration
-* get_boot_configuration
-* store_boot_configuration
-* reboot_system
-* list_streams
-* list_sockets
-
-
-### List all components
 ```yaml
 {
   "cmd": "json_command",
@@ -167,6 +187,17 @@ Reply
   }
 }
 ```
+
+
+### boot configuration
+* get_boot_configuration
+* store_boot_configuration
+* reboot_system
+* list_streams
+* list_sockets
+
+
+### List all components
 
 ### Launch new component
 ```yaml
