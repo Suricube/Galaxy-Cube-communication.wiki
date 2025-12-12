@@ -19,6 +19,127 @@ Messages that do not comply with the above structure will result in not change t
 
 * launch_component
 
+Instructs the controller to launch a new component with **name** identifier.
+```yaml
+{
+  "cmd": "manager",
+  "name": "",
+  "payload": {
+    "cmd": "launchcomponent",
+    "properties":{
+      "type":"wasm/rust",
+      "name":"name of local wasm/rust file including version",
+    }
+  }
+}
+```
+* close_component
+
+```yaml
+{
+  "cmd": "manager",
+  "name": "",
+  "payload": {
+    "cmd": "closecomponent",
+    "properties":{}
+  }
+}
+```
+
+* status_component
+```yaml
+{
+  "cmd": "manager",
+  "name": "",
+  "payload": {
+    "cmd": "statuscomponent",
+    "properties":{}
+  }
+}
+```
+Reply:
+```yaml
+{
+  "cmd": "manager",
+  "name": "",
+  "payload": {
+    "cmd": "statuscomponent",
+    "properties":{
+      "comp_state":"idle/running/stopped"
+    }
+  }
+}
+```
+
+* Store wasm on disc
+
+Store component file on disc
+```yaml
+{
+  "cmd": "manager",
+  "name": "",
+  "payload": {
+    "cmd": "storewasm",
+    "properties":{
+      "name":"name of local wasm/rust file including version",
+      "wasm":"base64 encoded wasm binary",
+      "overwrite":true/false,
+    }
+  }
+}
+```
+
+* Delete component file on disc
+
+Store wasm file on disc
+```yaml
+{
+  "cmd": "manager",
+  "name": "",
+  "payload": {
+    "cmd": "deletecompfile",
+    "properties":{
+      "name":"name of local wasm/rust file including version",
+    }
+  }
+}
+```
+* list all local components
+
+The galaxy conroller implements a generic plugin structure for components and they can be instantiated dynamically. A list of all components stored on the embedded controller can be retrieved by the following JSON:
+```yaml
+{
+  "cmd": "manager",
+  "name": "",
+  "payload": {
+    "cmd": "liststoredcomponents"
+  }
+}
+```
+The system will reply with
+```yaml
+{
+  "cmd": "manager",
+  "name": "",
+  "payload": {
+    "cmd": "storedcomponents",
+    "properties": {
+      "components": [
+        {
+          "name": "unique identifier of component",
+          "type": "unique class name",
+          "version":"0.0.1",
+          "status": "idle/running/stopped"
+        }
+      ]
+    }
+  }
+}
+```
+
+
+* list all active components
+
 The galaxy conroller implements a generic plugin structure for components and they can be instantiated dynamically. A list of active components can be retrieved by the following JSON:
 ```yaml
 {
@@ -35,12 +156,13 @@ The system will reply with
   "cmd": "manager",
   "name": "",
   "payload": {
-    "cmd": "listactivecomponents",
+    "cmd": "activecomponents",
     "properties": {
       "components": [
         {
           "name": "unique identifier of component",
           "type": "unique class name",
+          "version":"0.0.1",
           "status": "idle/running/stopped"
         }
       ]
@@ -50,60 +172,4 @@ The system will reply with
 ```
 Here **name** is a unique identifies of the component (used to forward messages to the components, see below) and the specific type of the component is specified by the "type" tag. Multiple components of the same type can be active as long their name identifiers are unique. Components can exists in multiple states: idle,running, or stopped. In the idle and stopped case, the component will not process any messages. The running state indicates that the component is ready to process messages. Advancing components between the states is performed by the manager sub-sytem.
 
-
-
-* close_component
-* status_component
-* store_component
-* list_all_stored_components
-* list_active_components
-
-```yaml
-{
-  "cmd": "json_command",
-  "name": "comp_manager",
-  "payload": {
-    "cmd": "list"
-  }
-}
-```
-
-Reply
-```yaml
-{
-  "cmd": "json_command",
-  "name": "comp_manager",
-  "payload": {
-    "cmd": "list",
-    "components": [
-      {
-        "class": "analog_section",
-        "description": "generates an analog output signal from sections",
-        "version": "0.1.0",
-        "requirements": "ddddd"
-      }
-    ]
-  }
-}
-```
-
-### List all components
-
-### Launch new component
-```yaml
-{
-  "cmd": "json_command",
-  "name": "comp_manager",
-  "payload": {
-    "cmd": "new",
-    "properties": {
-      "type": "wasm/rust",
-      "path": "dddd",
-      "name": "component name",
-      "class": "unique class identifier",
-      "wasm_string": "base64"
-    }
-  }
-}
-```
 
