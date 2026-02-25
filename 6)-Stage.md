@@ -73,7 +73,9 @@ A stage component encapsulating communication with linear and circular axis.
 }
 ```
 
-# Streaming position
+# Enable/disable streaming of position
+
+
 
 ```yaml
 {
