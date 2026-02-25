@@ -37,11 +37,35 @@ A stage component encapsulating communication with linear and circular axis.
 ```
 
 
-# Set position 
+# Set speed
 
 ```yaml
 {
   "cmd": "setspeed",
+  "properties": [
+    {"name": "x","value": 101},
+    {"name": "y","value": 1011}
+  ]
+}
+```
+
+# Move absolute
+
+```yaml
+{
+  "cmd": "moveabs",
+  "properties": [
+    {"name": "x","value": 101},
+    {"name": "y","value": 1011}
+  ]
+}
+```
+
+# Move relative 
+
+```yaml
+{
+  "cmd": "moverel",
   "properties": [
     {"name": "x","value": 101},
     {"name": "y","value": 1011}
