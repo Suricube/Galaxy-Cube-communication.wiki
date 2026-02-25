@@ -49,5 +49,21 @@ Generation of digital and analog signal by the section generator
 
 
 ```yaml
+{
+  "cmd": "set",
+  "properties": {
+    "up_shifting": 0,
+    "down_shifting": 1,
+    "clocks_per_cycle": 2,
+    "fpga_clock_freq": 124998749,
+    "a": 0.00015,
+    "b": -5,
+    "repetitions": "infinite",
+    "trigger_module_selection": 255,
+    "driver_selection": 3,
+    "SLICE_STARTING_BYTE": 0,
+    "ORDER_STARTING_BYTE": 400
+  }
+}
 ```
 
