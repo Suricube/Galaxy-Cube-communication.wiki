@@ -37,3 +37,29 @@ A stage component encapsulating communication with linear and circular axis.
 ```
 
 
+# Set position 
+
+```yaml
+{
+  "cmd": "setspeed",
+  "properties": [
+    {"name": "x","value": 101},
+    {"name": "y","value": 1011}
+  ]
+}
+```
+
+# Streaming position
+
+```yaml
+{
+  "cmd": "setstream",
+  "properties": [
+    {"name": "x","state": true},
+    {"name": "y","state": false}
+  ]
+}
+```
+
+
+
