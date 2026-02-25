@@ -2,6 +2,24 @@ Generation of digital and analog signal by the section generator
 
 # Digital
 
+```yaml
+{
+  "cmd": "set",
+  "properties": {
+    "sections": [
+      {"value":false,"duration": {"ticks": 100}},
+      {"value":true,"duration": {"ticks": 100}}
+    ],
+    "order": [
+      {"index": 0,"transition": "continuous"},
+      {"index": 1,"transition": "continuous"},
+      {"index": 0,"transition": "continuous"}
+    ],
+    "repetitions": "infinite"
+  }
+}
+```
+
 # Analog
 
 ```yaml
