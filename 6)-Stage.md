@@ -1,5 +1,7 @@
 A stage component encapsulating communication with linear and circular axis.
 
+# Configuration of stage
+
 ```yaml
 {
   "cmd": "config",
@@ -21,3 +23,17 @@ A stage component encapsulating communication with linear and circular axis.
   ]
 }
 ```
+
+# Updating state 
+
+```yaml
+{
+  "cmd": "update",
+  "properties": [
+    {"name": "x","value": 0,"status": "running"},
+    {"name": "y","value": 1011,"status": "running"}
+  ]
+}
+```
+
+
