@@ -23,3 +23,11 @@ Generation of digital and analog signal by the section generator
 ```
 
 # Generator
+
+```yaml
+{
+  "cmd": "start/stop",
+  "properties": {}
+}
+```
+
