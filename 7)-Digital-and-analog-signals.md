@@ -1,4 +1,9 @@
 Generation of digital and analog signal by the section generator
+
+# Digital
+
+# Analog
+
 ```yaml
 {
   "cmd": "set",
@@ -17,3 +22,4 @@ Generation of digital and analog signal by the section generator
 }
 ```
 
+# Generator
