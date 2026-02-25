@@ -31,3 +31,23 @@ Generation of digital and analog signal by the section generator
 }
 ```
 
+```yaml
+{
+  "cmd": "set",
+  "properties": {
+    "select_signal_generator": {
+      "input_signal_generator_type": "input_signal_generator_index"
+    },
+    "select_pulse_type": "pulse_at_section",
+    "pulse_divider_value": 0,
+    "pulse_delayer": 0,
+    "pulse_width": 2000,
+    "flags": 0
+  }
+}
+```
+
+
+```yaml
+```
+
