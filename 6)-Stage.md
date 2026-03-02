@@ -88,7 +88,7 @@ Upon recieving a **getconfig** command, the embedded system replies the full con
 
 # Enable/disable streaming of position
 
-
+The embedded system can send updates of stage positions automatically to the UI on regular intervalls. The streaming feature can be enabled or disenabled for each axis individually. Enabled axis will send the **update** message above to the callees.
 
 ```yaml
 {
