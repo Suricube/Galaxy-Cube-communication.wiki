@@ -2,16 +2,7 @@ A stage component encapsulating communication with linear and circular axis. The
 
 
 
-# Get configuration
 
-Instructs the embedded system to send the stage configuration including limits for position and speed.
-
-```yaml
-{
-  "cmd": "getconfig",
-  "properties": {}
-}
-```
 
 
 # Configuration of stage
@@ -41,6 +32,8 @@ Upon recieving a **getconfig** command, the embedded system replies the full con
 
 # Updating state 
 
+Message sent from the embedded system to update the position values and status of each axis. This message is either sent automatically by the embedded system when **streaming** is enable for certain axis or it is the reply to the **getupdate** command.
+
 ```yaml
 {
   "cmd": "update",
@@ -50,9 +43,31 @@ Upon recieving a **getconfig** command, the embedded system replies the full con
   ]
 }
 ```
+# Get configuration
 
+Instructs the embedded system to send the stage configuration including limits for position and speed.
+
+```yaml
+{
+  "cmd": "getconfig",
+  "properties": {}
+}
+```
+
+# Get update
+
+Instructs the embedded system to send current postion and status information.
+
+```yaml
+{
+  "cmd": "getupdate",
+  "properties": {}
+}
+```
 
 # Set speed
+
+The speed of each axis can be altered by the **setspeed** commmand. Axis not mentioned by name in the properties array are ignored. 
 
 ```yaml
 {
@@ -66,6 +81,8 @@ Upon recieving a **getconfig** command, the embedded system replies the full con
 
 # Move absolute
 
+Instructs each mentioned axis to move to a specific position. Values will be coarsed to match the allow range parameters.
+
 ```yaml
 {
   "cmd": "moveabs",
@@ -78,6 +95,7 @@ Upon recieving a **getconfig** command, the embedded system replies the full con
 
 # Move relative 
 
+Moves the specified axis relative from the current position by the amount given by value.
 ```yaml
 {
   "cmd": "moverel",
