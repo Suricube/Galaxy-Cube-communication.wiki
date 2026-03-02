@@ -13,6 +13,7 @@ Instructs the embedded system to send the stage configuration including limits f
 
 
 # Configuration of stage
+Upon recieving a **getconfig** command, the embedded system replies the full configuration for each axis, including postision and speed values, limits, and the status. Status can take the values: **initilizing**, **idle**, **stopped**, **referencing**, and **error**.
 
 ```yaml
 {
