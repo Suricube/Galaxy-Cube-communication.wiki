@@ -1,5 +1,7 @@
 A stage component encapsulating communication with linear and circular axis. The stage api abstracts the specific stage implementation and exposes a few high level messages for the communication with the stage. The full stage configuration can be retrieved with the **getconfig** command. 
 
+
+
 # Get configuration
 
 Instructs the embedded system to send the stage configuration including limits for position and speed.
