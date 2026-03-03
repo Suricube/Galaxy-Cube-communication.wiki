@@ -65,6 +65,17 @@ Instructs the embedded system to send current postion and status information.
 }
 ```
 
+# Stop
+
+Stops all axis from moving.
+
+```yaml
+{
+  "cmd": "stop",
+  "properties": {}
+}
+```
+
 # Set speed
 
 The speed of each axis can be altered by the **setspeed** commmand. Axis not mentioned by name in the properties array are ignored. 
@@ -78,6 +89,7 @@ The speed of each axis can be altered by the **setspeed** commmand. Axis not men
   ]
 }
 ```
+
 
 # Move absolute
 
