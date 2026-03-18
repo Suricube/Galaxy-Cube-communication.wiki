@@ -29,6 +29,7 @@ Instructs the controller to deploy a new wasm component and its configuration fi
     "cmd": "component_launch",
     "properties": {
       "actor_name_id": "stage",
+      "ui_info":["components/settings/stagexy","components/navigation/stagexy"],
       "wasmfile_path": {
         "from_url": {
           "wasm_url": "https://api.github.com/repos/Suricube/Galaxy-Components/git/blobs/4e50ac6615eda16c7437927d5937a694fcfca3c0",
